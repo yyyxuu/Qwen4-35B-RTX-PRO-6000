@@ -109,6 +109,12 @@ If `docker.io` is unreachable (CN networks, no `registry-mirrors` in `daemon.jso
 ./scripts/prepull-mirror.sh   # pulls the 3 base images via hub.bei-feng.top and retags to canonical names
 ```
 
+If the mirror still stalls on the 11.4GB `devel` image (large-layer throttling), fabricate the same toolchain from the 562MB base image + NVIDIA pip wheels instead:
+
+```bash
+./scripts/fabdevel.sh   # base image + nvcc/CUDA-runtime/CCCL wheels + gcc -> canonical devel tag (idempotent)
+```
+
 ### 3. Download Model Weights (Optional — `start.sh` auto-downloads if missing)
 
 ```bash
@@ -227,6 +233,7 @@ Built-in support for **`sliderforthewin/Looped-Qwen4-35B-A3B`** (`~23 MB` BF16 s
     ├── config.sh              # Default runtime flags & environment overrides
     ├── rebuild.sh             # sm_120 Zig ReleaseFast build & Docker packaging
     ├── prepull-mirror.sh      # pre-pull base images via registry mirror & retag
+    ├── fabdevel.sh            # fabricate CUDA devel image from base + pip wheels
     ├── bench.py               # Decode, 4K/16K prefill, 4/8-way concurrency & MTP benchmark
     ├── quality_check.py       # 7-task executable quality check
     ├── hard_quality_eval.py   # 21-task hard math/code/logic/8K-needle/prose eval
