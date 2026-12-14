@@ -49,7 +49,7 @@ docker exec "$NAME" bash -c "
 set -e
 chmod +x /usr/local/bin/uv
 /usr/local/bin/uv venv /opt/nvcc-venv >/dev/null
-/usr/local/bin/uv pip install -q --python /opt/nvcc-venv/bin/python --index-url '$UV_INDEX' nvidia-cuda-nvcc nvidia-cuda-runtime nvidia-cuda-cccl
+/usr/local/bin/uv pip install -q --python /opt/nvcc-venv/bin/python --index-url '$UV_INDEX' nvidia-cuda-nvcc==13.5.79 nvidia-cuda-runtime==13.5.76 nvidia-cuda-cccl==13.3.5.0.6
 SP=\$(find /opt/nvcc-venv/lib -maxdepth 3 -type d -path '*site-packages')
 C=\$SP/nvidia/cu13
 rm -rf /usr/local/cuda
