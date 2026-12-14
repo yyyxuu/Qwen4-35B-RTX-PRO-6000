@@ -103,6 +103,12 @@ cd ..
 ./scripts/rebuild.sh    # Auto-builds tensorfold:builder (CUDA 13.0 + Zig 0.17.0) if missing, compiles sm_120, and packages tensorfold:source
 ```
 
+If `docker.io` is unreachable (CN networks, no `registry-mirrors` in `daemon.json`), run this first so the `FROM` lines resolve locally:
+
+```bash
+./scripts/prepull-mirror.sh   # pulls the 3 base images via hub.bei-feng.top and retags to canonical names
+```
+
 ### 3. Download Model Weights (Optional — `start.sh` auto-downloads if missing)
 
 ```bash
@@ -220,6 +226,7 @@ Built-in support for **`sliderforthewin/Looped-Qwen4-35B-A3B`** (`~23 MB` BF16 s
 └── scripts/
     ├── config.sh              # Default runtime flags & environment overrides
     ├── rebuild.sh             # sm_120 Zig ReleaseFast build & Docker packaging
+    ├── prepull-mirror.sh      # pre-pull base images via registry mirror & retag
     ├── bench.py               # Decode, 4K/16K prefill, 4/8-way concurrency & MTP benchmark
     ├── quality_check.py       # 7-task executable quality check
     ├── hard_quality_eval.py   # 21-task hard math/code/logic/8K-needle/prose eval
