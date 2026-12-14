@@ -13,7 +13,8 @@ if ! has_image tensorfold:builder; then
   docker build -t tensorfold:builder -f - "$ROOT_DIR" <<'DOCKERFILE'
 FROM nvidia/cuda:13.0.2-devel-ubuntu24.04
 ARG ZIG_VERSION=0.17.0
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN sed -i -E "s|//archive.ubuntu.com|//mirrors.tuna.tsinghua.edu.cn|g; s|//security.ubuntu.com|//mirrors.tuna.tsinghua.edu.cn|g" /etc/apt/sources.list.d/ubuntu.sources \
+  && apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates curl xz-utils git build-essential \
     && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL -o /tmp/zig.tar.xz "https://ziglang.org/download/${ZIG_VERSION}/zig-x86_64-linux-${ZIG_VERSION}.tar.xz" \
