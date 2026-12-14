@@ -62,6 +62,7 @@ test -f /usr/local/cuda/include/cuda_runtime.h || { echo 'missing cuda_runtime.h
 test -f /usr/local/cuda/include/nv/target || { echo 'missing nv/target (cccl)'; exit 1; }
 sed -i -E 's|//archive.ubuntu.com|//mirrors.tuna.tsinghua.edu.cn|g; s|//security.ubuntu.com|//mirrors.tuna.tsinghua.edu.cn|g' /etc/apt/sources.list.d/ubuntu.sources
 apt-get update -qq && apt-get install -y -qq g++ >/dev/null
+export PATH=/usr/local/cuda/bin:$PATH CPATH=/usr/local/cuda/include LIBRARY_PATH=/usr/local/cuda/lib64
 printf '%s\n' '$SMOKE_SRC' > /tmp/t.cu
 cd /tmp && /usr/local/cuda/bin/nvcc /tmp/t.cu -o /tmp/t.bin
 /usr/local/cuda/bin/nvcc --version | tail -1
