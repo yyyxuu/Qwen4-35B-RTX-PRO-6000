@@ -107,6 +107,8 @@ SERVE_ARGS=(
   --parallel "$PARALLEL"
   --kv-cache "$KV_DTYPE"
   --max-tokens "$MAX_TOKENS"
+  --loop-guard
+  --thinking-budget 8192
   --temperature "$TEMPERATURE"
   --top-p "$TOP_P"
   --top-k "$TOP_K"
